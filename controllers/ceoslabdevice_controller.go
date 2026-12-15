@@ -824,6 +824,7 @@ func getPod(pod *corev1.Pod, device *ceoslabv1alpha1.CEosLabDevice, secretsAndCo
 		TerminationGracePeriodSeconds: pointer.Int64(0),
 		Volumes:                       volumes,
 	}
+	applySidecars(device, pod)
 	return nil
 }
 

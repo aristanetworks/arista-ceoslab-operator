@@ -124,6 +124,21 @@ spec:
                   type: boolean
                 description: EOS feature toggle overrides
                 type: object
+              extraContainers:
+                description: ExtraContainers appends additional sidecar containers to the device Pod.
+                items:
+                  type: object
+                  x-kubernetes-preserve-unknown-fields: true
+                type: array
+              extraVolumes:
+                description: ExtraVolumes appends additional volumes to the device Pod.
+                items:
+                  type: object
+                  x-kubernetes-preserve-unknown-fields: true
+                type: array
+              shareProcessNamespace:
+                description: ShareProcessNamespace enables shared PID namespace on the device Pod.
+                type: boolean
               waitforagents:
                 description: EOS agents to for the startup probe to block on
                 items:

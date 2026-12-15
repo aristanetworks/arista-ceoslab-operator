@@ -17,6 +17,7 @@ limitations under the License.
 package v1alpha1
 
 import (
+	corev1 "k8s.io/api/core/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 )
 
@@ -52,6 +53,12 @@ type CEosLabDeviceSpec struct {
 	ToggleOverrides map[string]bool `json:"toggleoverrides,omitempty"`
 	// EOS agents to for the startup probe to block on
 	WaitForAgents []string `json:"waitforagents,omitempty"`
+	// ExtraContainers appends additional sidecar containers to the device Pod.
+	ExtraContainers []corev1.Container `json:"extraContainers,omitempty"`
+	// ExtraVolumes appends additional volumes to the device Pod.
+	ExtraVolumes []corev1.Volume `json:"extraVolumes,omitempty"`
+	// ShareProcessNamespace enables shared PID namespace on the device Pod.
+	ShareProcessNamespace *bool `json:"shareProcessNamespace,omitempty"`
 }
 
 type ServiceConfig struct {
